@@ -20,7 +20,13 @@ All notable changes to this project will be documented in this file.
 - Bumped `actions/setup-go` from 5.6.0 to 7.0.0 and
   `actions/checkout` from 4.4.0 to 7.0.1 ([a68b6fd])
 - Added `cooldown: default-days: 7` to dependabot updates to satisfy the
-  zizmor `dependabot-cooldown` audit ([2658f7f])
+  zizmor `dependabot-cooldown` audit ([3498c6f])
+
+### Fixed
+
+- Treat every Unicode whitespace character (newline, tab, carriage return,
+  vertical tab, form feed), not only the space, as a separator between query
+  terms ([2bf37c9], [#15])
 
 ## [0.1.1]
 
@@ -55,4 +61,6 @@ All notable changes to this project will be documented in this file.
 [bf11e73]: https://github.com/LeakIX/yql-elastic/commit/bf11e73
 [247d75e]: https://github.com/LeakIX/yql-elastic/commit/247d75e
 [a68b6fd]: https://github.com/LeakIX/yql-elastic/commit/a68b6fd
-[2658f7f]: https://github.com/LeakIX/yql-elastic/commit/2658f7f
+[3498c6f]: https://github.com/LeakIX/yql-elastic/commit/3498c6f
+[2bf37c9]: https://github.com/LeakIX/yql-elastic/commit/2bf37c9
+[#15]: https://github.com/LeakIX/yql-elastic/pull/15
