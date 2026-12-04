@@ -48,7 +48,6 @@ const (
 	doubleQuote      = '"'
 	plusSign         = '+'
 	minusSign        = '-'
-	whiteSpace       = ' '
 	leftParenthesis  = '('
 	rightParenthesis = ')'
 	escapeChar       = '\\'
