@@ -16,6 +16,14 @@ linters:
         - all
         - -ST1000
         - -ST1003
+  exclusions:
+    rules:
+      # Property tests draw from a seeded math/rand/v2 PCG on purpose, so a
+      # failure reproduces exactly. No secret is ever derived from it.
+      - path: _test\.go
+        linters:
+          - gosec
+        text: G404
 
 formatters:
   enable:
