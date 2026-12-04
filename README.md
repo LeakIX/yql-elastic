@@ -1,6 +1,6 @@
 # YQL Elastic
 
-YQL Elastic ( aka Why QL ) is a golang library implementing its own query language to construct Bool based Elasticsearch queries.
+YQL Elastic (aka Why QL) is a golang library implementing its own query language to construct Bool based Elasticsearch queries.
 
 It is based on the Lucene query language but doesn't implement duplicate operators like `AND`, `OR`, `NOT` ect...
 
