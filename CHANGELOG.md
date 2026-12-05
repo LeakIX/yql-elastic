@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
+### Compatibility
+
+- The minimum Go version is now 1.26 (previously 1.14). The public API is
+  unchanged, but a module that depends on this release must build with Go
+  1.26 or later. With Go 1.21 or later and the default `GOTOOLCHAIN=auto`,
+  the go command downloads the required toolchain automatically; Go 1.20 and
+  earlier cannot build it ([8b68f39], [#3])
+- `olivere/elastic/v7` is bumped from 7.0.24 to 7.0.32, so dependents
+  resolve to at least 7.0.32 ([bf11e73], [#7])
+
 ### Added
 
 - Changelog ([fe33b64], [#3])
@@ -71,7 +83,8 @@ Also tagged as `v1.0.0-alpha.1`, on the same commit.
 
 <!-- Release links -->
 
-[Unreleased]: https://github.com/LeakIX/yql-elastic/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/LeakIX/yql-elastic/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/LeakIX/yql-elastic/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/LeakIX/yql-elastic/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/LeakIX/yql-elastic/releases/tag/v0.1.0
 
