@@ -4,6 +4,7 @@ import (
 	"github.com/olivere/elastic/v7"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -200,11 +201,16 @@ func (lexer *Lexer) Advance(emitedType itemType) {
 	lexer.start = lexer.pos
 }
 
+// isWhiteSpace reports whether r separates terms: any Unicode space, not only ' '.
+func isWhiteSpace(r rune) bool {
+	return unicode.IsSpace(r)
+}
+
 // Skips ... whitespaces
 func (lexer *Lexer) skipWhiteSpaces() {
 	for {
 		rune := lexer.peek()
-		if rune == ' ' {
+		if isWhiteSpace(rune) {
 			lexer.next()
 			lexer.Advance(itemSkipWhitespace)
 		} else {

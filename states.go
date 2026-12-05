@@ -93,7 +93,7 @@ func lexTerm(lexer *Lexer) stateFn {
 			lexer.Advance(itemField)
 			lexer.parseFieldType()
 		}
-		if rune == eof || (rune == whiteSpace && lexer.inQuote == noQuote) {
+		if rune == eof || (isWhiteSpace(rune) && lexer.inQuote == noQuote) {
 			lexer.commitQuery()
 			return lexText(lexer)
 		}
