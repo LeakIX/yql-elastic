@@ -8,11 +8,11 @@ All notable changes to this project will be documented in this file.
 
 ### Compatibility
 
-- The minimum Go version is now 1.26 (previously 1.14). The public API is
+- The minimum Go version is now 1.24.0 (previously 1.14). The public API is
   unchanged, but a module that depends on this release must build with Go
-  1.26 or later. With Go 1.21 or later and the default `GOTOOLCHAIN=auto`,
+  1.24.0 or later. With Go 1.21 or later and the default `GOTOOLCHAIN=auto`,
   the go command downloads the required toolchain automatically; Go 1.20 and
-  earlier cannot build it ([8b68f39], [#3])
+  earlier cannot build it ([8b68f39], [#3], [#22])
 - `olivere/elastic/v7` is bumped from 7.0.24 to 7.0.32, so dependents
   resolve to at least 7.0.32 ([bf11e73], [#7])
 
@@ -31,8 +31,11 @@ All notable changes to this project will be documented in this file.
   ([8b68f39], [#3])
 - Pinned all GitHub Actions to commit hashes and scoped workflow
   permissions ([8b68f39], [#3])
-- Bumped the Go directive from 1.14 to 1.26, and fixed staticcheck and gofmt
-  findings in the lexer ([8b68f39], [#3])
+- Raised the Go directive from 1.14 to 1.24.0, and fixed staticcheck and
+  gofmt findings in the lexer ([8b68f39], [#3], [#22])
+- CI builds and tests on every supported Go version, from the 1.24.0 minimum
+  to the latest 1.26.x, and runs lint and govulncheck on the latest stable Go
+  ([#22])
 - Bumped `olivere/elastic/v7` from 7.0.24 to 7.0.32 ([bf11e73], [#7])
 - Bumped `zizmorcore/zizmor-action` from 0.6.1 to 0.6.3 ([247d75e], [#4])
 - Bumped `actions/setup-go` from 5.6.0 to 7.0.0 and
@@ -120,3 +123,4 @@ Also tagged as `v1.0.0-alpha.1`, on the same commit.
 [#9]: https://github.com/LeakIX/yql-elastic/pull/9
 [#15]: https://github.com/LeakIX/yql-elastic/pull/15
 [#16]: https://github.com/LeakIX/yql-elastic/pull/16
+[#22]: https://github.com/LeakIX/yql-elastic/pull/22
