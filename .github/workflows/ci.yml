@@ -22,9 +22,12 @@ jobs:
           fetch-depth: 0
 
       # https://github.com/actions/setup-go/blob/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e/README.md#v7.0.0
+      # Lint and govulncheck run on the latest stable Go: govulncheck reports
+      # standard-library vulnerabilities of the toolchain it runs on, and the
+      # floor job below pins an older one on purpose.
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version-file: go.mod
+          go-version: stable
 
       - name: Install golangci-lint
         run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
@@ -55,3 +58,35 @@ jobs:
         uses: zizmorcore/zizmor-action@70fb788f84895a7701f5643d103d587e460b5c99 # v0.6.3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+  # Build and test on every supported Go version, from the minimum declared
+  # in go.mod (exactly, .0 included) up to the latest release, so that the
+  # `go` directive is a tested promise to dependents rather than a guess.
+  # When a new Go minor ships, add it here.
+  go-versions:
+    name: test (go ${{ matrix.go }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go:
+          - "1.24.0"
+          - "1.24.x"
+          - "1.25.x"
+          - "1.26.x"
+    steps:
+      # https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/README.md#v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # https://github.com/actions/setup-go/blob/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e/README.md#v7.0.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: ${{ matrix.go }}
+
+      - name: go vet
+        run: make vet
+
+      - name: test
+        run: make test
